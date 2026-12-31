@@ -2,7 +2,7 @@
 
 [![Your contract on X Layer, for free](site/card.png)](https://press.ereboslab.com)
 
-**[press.ereboslab.com](https://press.ereboslab.com)**: check a real certificate in your browser, then forge it.
+**[press.ereboslab.com](https://press.ereboslab.com)**: check a real certificate in your browser, then forge it. [The film, 36 seconds](https://press.ereboslab.com/film.mp4).
 
 **Puts your contract on X Layer for free, tells you its address before it exists, and compares every byte after.** For people, for Claude and for Codex.
 
