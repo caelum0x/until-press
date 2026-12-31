@@ -1,1 +1,29 @@
-{ "name": "until-press", "version": "0.1.0", "description": "Puts a contract on X Layer for free. For people, for Claude and for Codex.", "type": "module", "license": "MIT", "bin": { "until-press": "src/cli.mjs" }, "files": ["src", "skill"], "engines": { "node": ">=20" }, "dependencies": { "@noble/hashes": "2.0.1" }, "repository": "github:caelum0x/until-press", "keywords": ["xlayer", "deploy", "solidity", "mcp", "claude", "codex"] }
+{
+  "name": "until-press",
+  "version": "0.2.0",
+  "description": "Puts a contract on X Layer for free. For people, for Claude and for Codex.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "until-press": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "skill"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.0.1"
+  },
+  "repository": "github:caelum0x/until-press",
+  "keywords": [
+    "xlayer",
+    "deploy",
+    "solidity",
+    "mcp",
+    "claude",
+    "codex"
+  ]
+}

@@ -32,8 +32,24 @@ Compares the code on the chain with your file, byte for byte, and writes a small
 
     npx github:caelum0x/until-press prove out/Thing.sol/Thing.json 0xADDRESS
 
+## A birth certificate that is made to last
+
+    npx github:caelum0x/until-press look out/Thing.sol/Thing.json --certificate --name "Ada"
+    npx github:caelum0x/until-press send out/Thing.sol/Thing.json --certificate --yes CODE
+
+Who made this contract? Today a wallet says so, with a signature that the [American standards office](https://doi.org/10.6028/NIST.IR.8547) gives up after 2030. With `--certificate` two things name the maker, and nobody can add either of them later:
+
+1. **The address.** The number that goes into it is made from the maker's post-quantum key (ML-DSA-65). Another maker, another address.
+2. **A seal.** The record is signed with that key, and [UNTIL](https://github.com/caelum0x/until)'s contract on X Layer keeps its fingerprint and the time.
+
+Anybody checks it with the two small files, also without the chain and without us:
+
+    npx github:caelum0x/until-press check press/Thing-1a2b3c4d.json
+
+The maker's key lies in `~/.until-press`, readable by you alone. `until-press maker --words` shows its 24 words once you ask, for paper. A contract that stands already can be sealed too (`prove --write`, then `certify`); the check then says that the address itself does not name the maker. A name is what somebody typed, not who they are.
+
 ## Limits, plainly
 
 X Layer's main network only. Foundry, Hardhat and solc files. The comparison says that the code is the same, not that the code is good. This tool is not audited, and not made by OKX. It was made for [UNTIL](https://until.ereboslab.com), which seals letters and papers with signatures made to outlast quantum computers.
 
-`node test/try.mjs` runs 32 checks on a local chain, with contracts that would go wrong. It needs Foundry.
+`node test/try.mjs` runs 32 checks on a local chain, with contracts that would go wrong. `node test/birth.mjs` runs 14 more, with thieves who want to be the maker. They need Foundry.

@@ -41,7 +41,7 @@ try {
   // the way Claude and Codex speak to it
   const mcp = spawn('node', ['src/cli.mjs', 'mcp'], { env, stdio: ['pipe', 'pipe', 'inherit'] }), wait = new Map(); createInterface({ input: mcp.stdout }).on('line', (l) => { const m = JSON.parse(l); wait.get(m.id)?.(m); });
   let id = 0; const ask = (method, params) => new Promise((res) => { wait.set(++id, res); mcp.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`); });
-  ok((await ask('initialize', { protocolVersion: '2025-06-18' })).result.serverInfo.name === 'until-press', 'MCP: greets'); ok((await ask('tools/list')).result.tools.length === 4, 'MCP: four tools');
+  ok((await ask('initialize', { protocolVersion: '2025-06-18' })).result.serverInfo.name === 'until-press', 'MCP: greets'); ok((await ask('tools/list')).result.tools.length === 6, 'MCP: six tools');
   const seen = JSON.parse((await ask('tools/call', { name: 'press_look', arguments: { artifact: art('AsksLater') } })).result.content[0].text); ok(seen.yes_code && !seen.secret, 'MCP: looks, and hands out no bytecode');
   const no = JSON.parse((await ask('tools/call', { name: 'press_send', arguments: { artifact: art('AsksLater'), yes: 'yes' } })).result.content[0].text); ok(no.sent === false && /after they said yes/.test(no.say), 'MCP: an agent that made up a yes is refused');
   const done = JSON.parse((await ask('tools/call', { name: 'press_send', arguments: { artifact: art('AsksLater'), yes: seen.yes_code, folder: join(dir, 'press') } })).result.content[0].text); ok(done.stands && done.same_code, 'MCP: sends and proves', JSON.stringify(done));
