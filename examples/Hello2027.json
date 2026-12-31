@@ -1,0 +1,15 @@
+{
+  "contract": "Hello2027",
+  "chain": 196,
+  "address": "0x74e2c47616a89c4bbe4cec2e2ea73fbd72d81316",
+  "tx": "0xf045b12cf341f9758ecdb37de33787934f0da262356bdf868c0101d098307482",
+  "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "salt": "0x548f6ca230a8ba81d873937bad8d222bc574182a7fc5e3f473c2d6c9765bac73",
+  "creation_hash": "0xfd651d522f420db193732712ccc5eb6ab95ec04c9da13fd8b7494985fb8e64bd",
+  "code_hash": "0x8cf13e642de95daaeee72fae45be69e26b8a2deca1b6a3e98bea50d849dee261",
+  "same_code": true,
+  "args": [],
+  "maker": "0xe26c36b62eb0d51cdff348617e62d65f8db253f7db89a533afad409598ed7611",
+  "word": "",
+  "at": "2026-12-31T22:24:12.146Z"
+}

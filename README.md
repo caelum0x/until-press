@@ -50,7 +50,7 @@ Anybody checks it with the two small files, also without the chain and without u
 
     npx github:caelum0x/until-press check press/Thing-1a2b3c4d.json
 
-The first one belongs to UNTIL's own contract and lies in [`examples/`](examples). The pattern on the paper is drawn from the address: one other digit, another drawing.
+The first contract born with one is [`Hello2027`](examples/src/Hello2027.sol), put up in the first night of 2027 ([look at it](https://www.okx.com/web3/explorer/xlayer/tx/0xf045b12cf341f9758ecdb37de33787934f0da262356bdf868c0101d098307482)). Its record and seal lie in [`examples/`](examples), beside those of UNTIL's own contract, which was sealed after it stood. The pattern on the paper is drawn from the address: one other digit, another drawing.
 
 The maker's key lies in `~/.until-press`, readable by you alone. `until-press maker --words` shows its 24 words once you ask, for paper. A contract that stands already can be sealed too (`prove --write`, then `certify`); the check then says that the address itself does not name the maker. A name is what somebody typed, not who they are.
 

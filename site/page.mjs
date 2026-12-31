@@ -1,8 +1,8 @@
 import { certificate, facts, stampOf } from './paper.mjs';
 import { judge } from '../src/judge.mjs';
 import { bytesToHex, utf8Encode } from '../src/bytes.mjs';
-import record from '../examples/SealBook.json' with { type: 'text' };
-import seal from '../examples/SealBook.json.until' with { type: 'text' };
+import record from '../examples/Hello2027.json' with { type: 'text' };
+import seal from '../examples/Hello2027.json.until' with { type: 'text' };
 
 const $ = (id) => document.getElementById(id), COPY = '<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>', DONE = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.500 4 4 8-9"/></svg>';
 const ways = [
@@ -18,6 +18,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('c
 // what lies on the desk: the record as text, and the seal beside it
 let desk = { record, seal: JSON.parse(seal), forged: false }, turn = 0;
 function lay(next) { desk = next; turn++; $('stamp').className = 'stamp'; $('paper').classList.remove('hit', 'new'); $('sheet').innerHTML = certificate(facts(next.record, next.seal)); void $('paper').offsetWidth; $('paper').classList.add('new'); $('fake').textContent = next.forged ? 'Take it back' : 'Forge it'; tell('A real one. Check it, then change one digit.'); }
+const list = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 const tell = (text, bad = false) => { $('found').textContent = text; $('found').classList.toggle('bad', bad); };
 function stamp(good) {
   $('stamp').innerHTML = stampOf(good);
@@ -28,8 +29,8 @@ $('check').onclick = async () => {
   try {
     const t = performance.now(), a = await judge(utf8Encode(desk.record), desk.seal), s = ((performance.now() - t) / 1000).toFixed(1); if (mine !== turn) return;
     const good = a.signature && a.maker_in_address !== false && a.sealed_on_chain !== false && a.same_code !== false; stamp(good);
-    if (!good) tell(`${[!a.signature && 'The signature does not fit any more', a.maker_in_address === false && 'the address is not this maker’s', a.sealed_on_chain === false && 'the book has no such seal', a.same_code === false && 'no such code stands at this address'].filter(Boolean).join(', and ')}.`, true);
-    else tell(a.sealed_on_chain ? `Signature, seal and code all hold. Checked in this browser in ${s} s.` : 'The signature holds. The chain did not answer just now.');
+    if (!good) tell(`${list([!a.signature && 'The signature does not fit any more', a.maker_in_address === false && 'the address is not this maker’s', a.sealed_on_chain === false && 'the book has no such seal', a.same_code === false && 'no such code stands at this address'].filter(Boolean))}.`, true);
+    else tell(a.sealed_on_chain ? `Maker, seal and code all hold. Checked in this browser in ${s} s.` : 'The signature holds. The chain did not answer just now.');
   } catch (e) { console.error(e); if (mine === turn) tell('These two files cannot be read.', true); } finally { $('check').disabled = false; }
 };
 const original = desk;

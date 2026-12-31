@@ -1,7 +1,7 @@
 // Every picture is a pure function of t. window.renderAt(t) draws it; nothing here runs by a clock.
 import { certificate, facts, stampOf } from '../site/paper.mjs';
-import record from '../examples/SealBook.json' with { type: 'text' };
-import seal from '../examples/SealBook.json.until' with { type: 'text' };
+import record from '../examples/Hello2027.json' with { type: 'text' };
+import seal from '../examples/Hello2027.json.until' with { type: 'text' };
 const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, p) => a + (b - a) * p, p01 = (t, a, d) => clip((t - a) / d);
 const out = (x) => 1 - (1 - x) ** 4, io = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2), land = (x) => x ** 3;
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const n = d.firstChild; document.getElementById('s').append(n); return n; };
@@ -26,7 +26,7 @@ g0.style.width = '1500px';
 const P = JSON.parse(seal), true_ = facts(record, P), at = 12, d = true_.address[at], false_ = { ...true_, address: true_.address.slice(0, at) + (d === '7' ? '4' : '7') + true_.address.slice(at + 1) };
 const paper = el('<div class="abs paper" style="left:1020px;top:62px;width:732px;height:956px"></div>'); paper.innerHTML = certificate(true_) + certificate(false_);
 const [A, B] = [...paper.querySelectorAll('svg')].map((svg) => { const g = svg.querySelector('g'), lines = [...g.querySelectorAll('path')]; lines.forEach((l) => { l.setAttribute('pathLength', 1); l.style.strokeDasharray = '1 1.02'; }); return { svg, lines, dots: [...g.querySelectorAll('circle')], words: [...svg.querySelectorAll(':scope > text, :scope > path')], bg: svg.querySelector('rect') }; });
-B.bg.remove(); { const w = B.words.find((x) => x.textContent.startsWith('0xaa')), a = w.textContent; w.innerHTML = `${a.slice(0, at)}<tspan fill="#a5321f" font-weight="800">${a[at]}</tspan>${a.slice(at + 1)}`; }
+B.bg.remove(); { const w = B.words.find((x) => x.textContent.startsWith('0x')), a = w.textContent; w.innerHTML = `${a.slice(0, at)}<tspan fill="#a5321f" font-weight="800">${a[at]}</tspan>${a.slice(at + 1)}`; }
 const pen = (L, t, a, span, back = false) => L.lines.forEach((l, i) => { const k = i / L.lines.length, p = io(clip((t - a - k * span * .55) / (span * .45))); l.style.strokeDashoffset = back ? -p * 1.01 : 1.01 * (1 - p); l.style.visibility = (back ? p >= 1 : p <= 0) ? 'hidden' : 'visible'; });
 const mk = (good) => { const n = el('<div class="abs stamp" style="left:1289px;top:440px;width:194px;height:194px;mix-blend-mode:multiply"></div>'); n.innerHTML = stampOf(good); return n; }, okay = mk(true), bad = mk(false);
 const hit = (n, t, a, b) => { const p = land(p01(t, a - .2, .2)); n.style.visibility = t < a - .2 || t >= b ? 'hidden' : 'visible'; n.style.opacity = clip(p * 1.6) * .94; n.style.transform = `rotate(${lerp(-22, -11, p)}deg) scale(${lerp(1.9, 1, p)})`; };
@@ -48,7 +48,7 @@ window.renderAt = (t) => {
   const up = out(p01(t, T.draw, .8)), gone = io(p01(t, T.end - .35, .5)), shake = t > T.stamp && t < T.stamp + .3 ? T.stamp : t > T.bad && t < T.bad + .3 ? T.bad : 0, dip = shake ? 9 * Math.sin(Math.PI * (t - shake) / .3) * (1 - (t - shake) / .3) : 0;
   paper.style.display = t < T.draw || t >= T.end + .15 ? 'none' : ''; paper.style.transform = `translate(${gone * 900}px,${lerp(120, 0, up) + dip}px) rotate(${gone * 5}deg)`; paper.style.opacity = up;
   const forging = t >= T.forge + .4; pen(A, t, forging ? T.forge + .4 : T.draw + .45, forging ? 1.1 : 4.4, forging); pen(B, t, T.forge + .75, 1.35); B.dots.forEach((c) => { c.style.visibility = 'hidden'; });
-  A.words.forEach((w, i) => { const p = p01(t, T.draw + 2.3 + i * .09, .5), addr = w.textContent.startsWith('0xaa'); w.style.opacity = addr && forging ? 0 : p; }); B.words.forEach((w) => { w.style.visibility = forging && w.textContent.startsWith('0xaa') ? 'visible' : 'hidden'; });
+  A.words.forEach((w, i) => { const p = p01(t, T.draw + 2.3 + i * .09, .5), addr = w.textContent.startsWith('0x'); w.style.opacity = addr && forging ? 0 : p; }); B.words.forEach((w) => { w.style.visibility = forging && w.textContent.startsWith('0x') ? 'visible' : 'hidden'; });
   hit(okay, t, T.stamp, T.forge); hit(bad, t, T.bad, T.end + .15); for (const s of [okay, bad]) if (gone) s.style.transform += '', s.style.opacity = .94 * (1 - gone * 3 > 0 ? 1 - gone * 3 : 0);
   show(c1, t, T.draw + .3, T.forge - .1); show(c2, t, T.forge, T.bad); show(c3, t, T.bad + .1, T.end - .1);
   small.textContent = t < T.forge ? 'Signed for the time after quantum computers. The pattern is drawn from its address.' : 'Another address, another pattern. The signature is broken.'; if (t < T.forge) show(small, t, T.draw + 1.6, T.forge - .1); else show(small, t, T.bad + .35, T.end - .1);
