@@ -4,17 +4,16 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join } from 'node:path';
-import { keccak_256 } from '@noble/hashes/sha3.js';
-import { bytesToHex, concatBytes, hexToBytes, utf8Encode } from './bytes.mjs';
+import { hexToBytes, utf8Encode } from './bytes.mjs';
+import { BOOK, bornOf, hash, judge, makerCode, makerSalt } from './judge.mjs';
 import { rpc } from './rpc.mjs';
 import * as until from './until.mjs';
 
-const BOOK = process.env.PRESS_BOOK || '0xaa622e398cf3844b891306678203565ec88986b0', RELAY = process.env.PRESS_RELAY || 'https://until.ereboslab.com';
+const RELAY = process.env.PRESS_RELAY || 'https://until.ereboslab.com';
 const HOME = process.env.PRESS_HOME || join(homedir(), '.until-press'), KEY = join(HOME, 'maker.json');
-const hash = (b) => bytesToHex(keccak_256(b)), read = (what, id) => rpc('eth_call', [{ to: BOOK, data: hash(utf8Encode(what)).slice(0, 10) + id.slice(2) }, 'latest']);
+const read = (what, id) => rpc('eth_call', [{ to: BOOK, data: hash(utf8Encode(what)).slice(0, 10) + id.slice(2) }, 'latest']);
 const words = (hex) => hex.slice(2).match(/.{64}/g) ?? [];
-/** Short enough to read aloud, the same the website shows. */
-export const makerCode = (id) => id.slice(2, 18).toUpperCase().match(/.{4}/g).join('-');
+export { makerCode, makerSalt };
 
 export function maker(name) {
   if (existsSync(KEY)) return until.importSigner(readFileSync(KEY, 'utf8'));
@@ -23,8 +22,6 @@ export function maker(name) {
   return m;
 }
 export const hasMaker = () => existsSync(KEY);
-/** The number that goes into the address: this maker, this word. */
-export const makerSalt = (id, word = '') => hash(concatBytes(hexToBytes(id), utf8Encode(word)));
 
 async function carry(message, what) {
   const post = async () => { const r = await fetch(`${RELAY}/v1/send`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(message), signal: AbortSignal.timeout(40000) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`UNTIL did not take the ${what}: ${j.error || r.status}`); return j; };
@@ -51,19 +48,5 @@ export async function certify({ record: path, name }) {
   return { ...(await check({ record: path })), certificate: out };
 }
 
-/** For anybody, for as long as the two files exist. Without the chain the signature is still checked. */
-export async function check({ record: path, certificate = `${path}.until` }) {
-  const bytes = new Uint8Array(readFileSync(path)), r = JSON.parse(new TextDecoder().decode(bytes)), proof = JSON.parse(readFileSync(certificate, 'utf8'));
-  const signed = until.verify(proof, bytes), born = r.maker ? r.maker === proof.signer.id && bornOf(r) : null;
-  let sealed = null, code = null;
-  try {
-    if (proof.chain.contract.toLowerCase() !== BOOK.toLowerCase()) sealed = false; else { const said = await until.verifyOnChain(proof, process.env.PRESS_RPC || undefined); sealed = said.stateName === 'error' ? null : said.ok; } // no answer is not a no
-    code = hash(hexToBytes(await rpc('eth_getCode', [r.address, 'latest']))) === r.code_hash;
-  } catch { /* no chain today: the signature stands by itself */ }
-  const wrong = !signed.ok || born === false || sealed === false || code === false;
-  return { contract: r.contract, address: r.address, maker: makerCode(proof.signer.id), name_given: proof.signer.name || null, signature: signed.ok, maker_in_address: born, sealed_on_chain: sealed, seal: proof.seal.id, sealed_at: proof.chain.time ? new Date(proof.chain.time * 1000).toISOString() : null, same_code: code,
-    say: wrong ? `NOT in order: ${[!signed.ok && 'the record or its signature was changed', born === false && 'the address does not belong to this maker', sealed === false && 'the chain does not know this seal', code === false && 'other code stands at the address'].filter(Boolean).join('; ')}.` : `In order.${sealed === null ? ' The chain did not answer, only the signature was checked.' : ''}${born === null ? ' The maker signed this record; the address itself does not name them.' : ' The maker stands in the address and signed the record.'}` };
-}
-/** Does the maker named in the record stand in the address? */
-const bornOf = (r) => { try { return r.salt === makerSalt(r.maker, r.word ?? '') && addressOf(r) === r.address.toLowerCase(); } catch { return false; } };
-const addressOf = (r) => `0x${hash(concatBytes(hexToBytes('0xff'), hexToBytes(r.factory), hexToBytes(r.salt), hexToBytes(r.creation_hash))).slice(26)}`;
+/** For anybody, for as long as the two files exist. */
+export const check = async ({ record: path, certificate = `${path}.until` }) => judge(new Uint8Array(readFileSync(path)), JSON.parse(readFileSync(certificate, 'utf8')));

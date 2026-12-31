@@ -1,0 +1,6 @@
+// node site/build.mjs [folder with esbuild]   one file, nothing is loaded from elsewhere
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { createRequire } from 'node:module'; import { join } from 'node:path';
+const here = (p) => new URL(p, import.meta.url).pathname, { build } = createRequire(join(process.argv[2] ?? process.cwd(), 'x.js'))('esbuild');
+const js = (await build({ entryPoints: [here('page.mjs')], bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, loader: { '.until': 'text' }, plugins: [{ name: 'files', setup(b) { b.onLoad({ filter: /examples\/.*\.(json|until)$/ }, (a) => ({ contents: readFileSync(a.path, 'utf8'), loader: 'text' })); b.onResolve({ filter: /^node:/ }, (a) => { throw new Error(`the page needs ${a.path}`); }); } }] })).outputFiles[0].text;
+const html = readFileSync(here('index.html'), 'utf8').replace('/*FONT*/', () => readFileSync(here('font.css'), 'utf8')).replace('/*TRAP*/', () => readFileSync(here('trap.txt'), 'utf8').trim().replace(/</g, '&lt;')).replace('/*CODE*/', () => js.replaceAll('</script', '<\\/script'));
+mkdirSync(here('dist'), { recursive: true }); writeFileSync(here('dist/index.html'), html); console.log(`${(html.length / 1024).toFixed(0)} KB`);

@@ -2,3 +2,4 @@ node_modules/
 press/
 test/cache/
 test/out/
+site/dist/

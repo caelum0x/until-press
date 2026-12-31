@@ -1,6 +1,6 @@
 {
   "name": "until-press",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Puts a contract on X Layer for free. For people, for Claude and for Codex.",
   "type": "module",
   "license": "MIT",
@@ -25,5 +25,6 @@
     "mcp",
     "claude",
     "codex"
-  ]
+  ],
+  "homepage": "https://press.ereboslab.com"
 }

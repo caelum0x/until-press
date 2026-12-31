@@ -1,4 +1,5 @@
-const RPC = process.env.PRESS_RPC || 'https://rpc.xlayer.tech';
+export const env = (name) => globalThis.process?.env?.[name] || undefined;
+const RPC = env('PRESS_RPC') || 'https://rpc.xlayer.tech';
 
 export async function rpc(method, params) {
   for (let i = 0; ; i++) {

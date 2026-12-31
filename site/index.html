@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>until-press: your contract on X Layer, for free</title>
+<meta name="description" content="Claude or Codex puts your contract on X Layer for free, and gives it a birth certificate made to outlast quantum computers.">
+<meta property="og:title" content="Your contract on X Layer, for free"><meta property="og:image" content="https://press.ereboslab.com/card.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d5a3c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f8f7ee' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>/*FONT*/
+:root{--paper:#f8f7ee;--desk:#dfe3d3;--ink:#14221b;--soft:#4b5f54;--green:#0d5a3c;--red:#a5321f;--serif:Newsreader,Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--w:clamp(330px,calc((100svh - 236px)*.766),470px);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{background:var(--desk);color:var(--ink);font:400 19px/1.5 var(--serif);-webkit-text-size-adjust:100%}body{margin:0;background:radial-gradient(1100px 700px at 74% 12%,#eef0e4,transparent 70%)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:6px}
+header,main,footer{max-width:1120px;margin:0 auto;padding-inline:28px}
+header{display:flex;justify-content:space-between;align-items:center;height:72px}header b{font-weight:500;font-size:23px;letter-spacing:-.01em}header a{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) var(--w);gap:clamp(40px,6vw,84px);align-items:center;min-height:calc(100svh - 72px);padding-bottom:36px}
+h1{font:500 clamp(42px,5.2vw,64px)/1.02 var(--serif);letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}h2{font:500 clamp(31px,3.6vw,44px)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:21px;color:var(--soft);margin:0 0 30px;max-width:25em;text-wrap:pretty}
+.who{display:inline-flex;gap:22px;margin-bottom:12px}.who button{font-size:18px;color:var(--soft);padding:9px 0;border-bottom:1.5px solid transparent}.who [aria-selected=true]{color:var(--ink);border-color:var(--green)}
+.line{display:flex;align-items:center;gap:14px;background:var(--ink);color:#e9eee2;border-radius:12px;padding:6px 6px 6px 20px;max-width:540px}.line code{flex:1;font:500 14px/1.55 var(--mono);padding:11px 0;overflow-wrap:anywhere}
+.line button{flex:none;width:44px;height:44px;border-radius:9px;display:grid;place-items:center;transition:background .2s}.line button:hover{background:#ffffff1c}
+.say{font-style:italic;color:var(--soft);margin:14px 0 0;min-height:1.5em}
+.stand{perspective:1300px}.paper{position:relative;transition:transform .5s var(--ease);filter:drop-shadow(0 1px 1px #14221b2b) drop-shadow(0 26px 30px #14221b2e)}.paper svg{display:block;width:100%;height:auto}
+.paper.new svg{animation:in .55s var(--ease)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.stamp{position:absolute;left:50%;top:49.7%;width:26.5%;aspect-ratio:1;margin:-13.25% 0 0 -13.25%;opacity:0;pointer-events:none;mix-blend-mode:multiply}.stamp.down{animation:down .34s cubic-bezier(.5,0,.9,.4) both}@keyframes down{0%{opacity:0;transform:scale(1.75) rotate(-19deg)}70%{opacity:1}100%{opacity:.93;transform:scale(1) rotate(-11deg)}}
+.hit{animation:hit .3s .3s var(--ease)}@keyframes hit{25%{transform:translateY(5px) scale(.994)}}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:22px}.acts button{height:46px;padding:0 21px;border-radius:23px;background:var(--green);color:#f8f7ee;font-weight:500;font-size:18px;transition:transform .15s,background .2s}.acts button+button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.3px #14221b55}.acts button:active{transform:scale(.97)}.acts button:disabled{opacity:.5;cursor:default}
+.found{text-align:center;color:var(--soft);font-size:17px;line-height:1.4;margin:14px auto 0;min-height:2.8em;max-width:25em;text-wrap:balance}.found.bad{color:var(--red)}
+section{padding:92px 0 0}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}.two p{color:var(--soft);margin:0;max-width:27em}
+pre{margin:0;font:500 14px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.sheet{background:var(--paper);border-radius:12px;padding:26px 28px;box-shadow:0 1px 2px #14221b26,0 20px 34px -18px #14221b45}
+.sheet s{text-decoration:none;color:var(--red);background:#a5321f14;border-radius:4px;padding:2px 5px;margin:0 -5px}.sheet i{font-style:normal;color:var(--green);background:#0d5a3c14;border-radius:4px;padding:2px 5px;margin:0 -5px}.sheet hr{border:0;border-top:1px solid #14221b1f;margin:18px 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:34px 0 22px}.nums div{border-top:1.5px solid var(--green);padding-top:16px}.nums b{display:block;font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.nums span{color:var(--soft)}
+footer{padding-block:96px 56px;color:var(--soft);font-size:17px}footer p{max-width:43em;margin:0 0 12px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr);gap:44px;min-height:0;padding-top:20px}.stand{max-width:440px;width:100%;margin:0 auto}.two{grid-template-columns:1fr;gap:30px}section{padding-top:76px}}
+@media(max-width:560px){header,main,footer{padding-inline:20px}.nums{grid-template-columns:1fr;gap:20px}.sheet{padding:20px}pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+.drop{outline:2px dashed var(--green);outline-offset:-14px}
+</style></head><body>
+<header><b>until-press</b><a href="https://github.com/caelum0x/until-press" aria-label="Code on GitHub"><svg width="25" height="25" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.340c-2.230.490-2.700-1.070-2.700-1.070-.360-.920-.890-1.170-.890-1.170-.730-.500.050-.490.050-.490.810.060 1.230.830 1.230.830.720 1.230 1.880.870 2.340.670.070-.520.280-.870.510-1.070-1.780-.200-3.650-.890-3.650-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.200c0 .210.150.460.550.380A8 8 0 0 0 8 .2Z"/></svg></a></header>
+<main>
+<div class="top"><div>
+<h1>Your contract on X Layer, for free.</h1>
+<p class="lead">Your agent looks for traps, shows you the address, and asks. You say yes. It stands, with a birth certificate.</p>
+<div class="who" role="tablist" aria-label="Who does it"><button role="tab" aria-selected="true">Claude</button><button role="tab" aria-selected="false">Codex</button><button role="tab" aria-selected="false">Terminal</button></div>
+<div class="line"><code id="cmd"></code><button id="copy" aria-label="Copy"></button></div>
+<p class="say" id="say"></p>
+</div>
+<div class="stand"><div class="paper" id="paper"><div id="sheet"></div><div class="stamp" id="stamp"></div></div>
+<div class="acts"><button id="check">Check it</button><button id="fake">Forge it</button></div><p class="found" id="found" role="status"></p></div></div>
+
+<section class="two"><div><h2>It stops you before you lose your contract.</h2><p>A public factory creates it, so inside the constructor <em>msg.sender</em> is the factory. The usual line would hand your contract to nobody, for ever.</p></div>
+<div class="sheet"><pre>constructor() { <s>owner = msg.sender;</s> }<hr>/*TRAP*/<hr>constructor(address me) { <i>owner = me;</i> }</pre></div></section>
+
+<section><h2>What ours cost.</h2><div class="nums"><div><b>3,385,753</b><span>gas used</span></div><div><b>0</b><span>gas price</span></div><div><b>0 OKB</b><span>in the wallet, before and after</span></div></div>
+<p><a href="https://www.okx.com/web3/explorer/xlayer/tx/0x81214712fde47f4c7fd2f76d1b1b88d134e8327aedae68e558193e1973c7c8da">Look at it on the chain</a></p></section>
+
+<section class="two"><div><h2>Who made this? The address says it.</h2><p>Your key is mixed into the number the address is made from. Another maker, another address, another pattern on the paper. The signature is ML-DSA-65, made for the time after quantum computers.</p></div>
+<div class="sheet"><pre id="how">address: factory + <i>your key</i> + code
+record:  signed with <i>your key</i>
+book:    its fingerprint and the time,
+         kept by <a href="https://until.ereboslab.com">UNTIL</a></pre></div></section>
+</main>
+<footer><p>Your own OKX wallet sends it, and OKX charges that wallet no gas on X Layer. How long that stays so is up to them. We found no published limit.</p><p>The comparison says the code is the same, not that it is good. Not audited, not made by OKX. MIT.</p></footer>
+<script type="module">/*CODE*/</script></body></html>

@@ -1,5 +1,9 @@
 # until-press
 
+[![Your contract on X Layer, for free](site/card.png)](https://press.ereboslab.com)
+
+**[press.ereboslab.com](https://press.ereboslab.com)**: check a real certificate in your browser, then forge it.
+
 **Puts your contract on X Layer for free, tells you its address before it exists, and compares every byte after.** For people, for Claude and for Codex.
 
     claude mcp add until-press -- npx -y github:caelum0x/until-press mcp
@@ -42,9 +46,11 @@ Who made this contract? Today a wallet says so, with a signature that the [Ameri
 1. **The address.** The number that goes into it is made from the maker's post-quantum key (ML-DSA-65). Another maker, another address.
 2. **A seal.** The record is signed with that key, and [UNTIL](https://github.com/caelum0x/until)'s contract on X Layer keeps its fingerprint and the time.
 
-Anybody checks it with the two small files, also without the chain and without us:
+Anybody checks it with the two small files, also without the chain and without us. In the terminal, or by dropping both on the [page](https://press.ereboslab.com):
 
     npx github:caelum0x/until-press check press/Thing-1a2b3c4d.json
+
+The first one belongs to UNTIL's own contract and lies in [`examples/`](examples). The pattern on the paper is drawn from the address: one other digit, another drawing.
 
 The maker's key lies in `~/.until-press`, readable by you alone. `until-press maker --words` shows its 24 words once you ask, for paper. A contract that stands already can be sealed too (`prove --write`, then `certify`); the check then says that the address itself does not name the maker. A name is what somebody typed, not who they are.
 

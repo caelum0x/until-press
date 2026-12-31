@@ -1,0 +1,1 @@
+STOP: The constructor reads msg.sender. Sent through the factory, msg.sender is the factory and not you: an owner set that way is lost for ever. Take the owner as a constructor argument instead.
