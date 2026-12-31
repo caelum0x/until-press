@@ -1,4 +1,4 @@
-import { certificate } from './paper.mjs';
+import { certificate, facts, stampOf } from './paper.mjs';
 import { judge } from '../src/judge.mjs';
 import { bytesToHex, utf8Encode } from '../src/bytes.mjs';
 import record from '../examples/SealBook.json' with { type: 'text' };
@@ -17,12 +17,10 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('c
 
 // what lies on the desk: the record as text, and the seal beside it
 let desk = { record, seal: JSON.parse(seal), forged: false }, turn = 0;
-const facts = ({ record: text, seal: p }) => { const r = JSON.parse(text); return { contract: r.contract, address: r.address, maker: p.signer.id.slice(2, 18).toUpperCase().match(/.{4}/g).join('-'), name_given: p.signer.name, seal: p.seal.id, sealed_at: p.chain.time ? p.chain.time * 1000 : null, maker_in_address: !!r.maker, born: !!r.maker }; };
-function lay(next) { desk = next; turn++; $('stamp').className = 'stamp'; $('paper').classList.remove('hit', 'new'); $('sheet').innerHTML = certificate(facts(next)); void $('paper').offsetWidth; $('paper').classList.add('new'); $('fake').textContent = next.forged ? 'Take it back' : 'Forge it'; tell('A real one. Check it, then change one digit.'); }
+function lay(next) { desk = next; turn++; $('stamp').className = 'stamp'; $('paper').classList.remove('hit', 'new'); $('sheet').innerHTML = certificate(facts(next.record, next.seal)); void $('paper').offsetWidth; $('paper').classList.add('new'); $('fake').textContent = next.forged ? 'Take it back' : 'Forge it'; tell('A real one. Check it, then change one digit.'); }
 const tell = (text, bad = false) => { $('found').textContent = text; $('found').classList.toggle('bad', bad); };
 function stamp(good) {
-  const c = good ? '#0d5a3c' : '#a5321f', word = good ? 'IN ORDER' : 'FORGED';
-  $('stamp').innerHTML = `<svg viewBox="0 0 200 200" fill="none" stroke="${c}"><circle cx="100" cy="100" r="95" stroke-width="5"/><circle cx="100" cy="100" r="84" stroke-width="1.6"/><path d="${good ? 'm76 66 17 17 32-36' : 'm82 46 36 36m0-36-36 36'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="${good ? 128 : 130}" text-anchor="middle" fill="${c}" stroke="none" style="font:600 ${good ? 28 : 33}px Newsreader,Georgia,serif;letter-spacing:.03em">${word}</text></svg>`;
+  $('stamp').innerHTML = stampOf(good);
   $('stamp').className = 'stamp down'; $('paper').classList.add('hit');
 }
 $('check').onclick = async () => {

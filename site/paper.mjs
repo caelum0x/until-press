@@ -38,3 +38,8 @@ export function certificate(c) {
 ${row(566, 'Signed by', c.name_given || 'no name given')}${row(612, 'Maker’s key', c.maker, true)}${row(658, 'Sealed on', when)}${row(704, 'Seal in the book', c.seal ? `No. ${c.seal}` : 'none')}${row(750, 'Maker in the address', c.maker_in_address ? 'yes' : 'no')}
 <text x="360" y="836" text-anchor="middle" style="font:italic 400 17px Newsreader,Georgia,serif;fill:#4d6257">Signed with ML-DSA-65, made to hold after 2035</text></svg>`;
 }
+
+/** What stands on the paper, taken from the record (as text) and its seal. */
+export function facts(text, p) { const r = JSON.parse(text); return { contract: r.contract, address: r.address, maker: p.signer.id.slice(2, 18).toUpperCase().match(/.{4}/g).join('-'), name_given: p.signer.name, seal: p.seal.id, sealed_at: p.chain.time ? p.chain.time * 1000 : null, maker_in_address: !!r.maker, born: !!r.maker }; }
+/** The stamp. */
+export const stampOf = (good) => { const c = good ? '#0d5a3c' : '#a5321f'; return `<svg viewBox="0 0 200 200" fill="none" stroke="${c}"><circle cx="100" cy="100" r="95" stroke-width="5"/><circle cx="100" cy="100" r="84" stroke-width="1.6"/><path d="${good ? 'm76 66 17 17 32-36' : 'm82 46 36 36m0-36-36 36'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="${good ? 128 : 130}" text-anchor="middle" fill="${c}" stroke="none" style="font:600 ${good ? 28 : 33}px Newsreader,Georgia,serif;letter-spacing:.03em">${good ? 'IN ORDER' : 'FORGED'}</text></svg>`; };
